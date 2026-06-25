@@ -1,0 +1,16 @@
+{
+  "name": "enterprise-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enterprise analytics dashboard — full-stack TypeScript portfolio project",
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@11.9.0"
+}
