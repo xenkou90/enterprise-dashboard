@@ -7,7 +7,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "types": ["node"],
-    "noEmit": true
+    "composite": true,
+    "outDir": "./dist-tools",
+    "rootDir": "."
   },
   "include": ["prisma.config.ts"]
 }
