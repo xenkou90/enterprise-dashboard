@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 const envSchema = z.object({
     DATABASE_URL: z.string().url(),
+    DIRECT_URL: z.string().url(),
     PORT: z.coerce.number().int().positive().default(3001),
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });
