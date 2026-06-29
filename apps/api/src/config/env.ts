@@ -6,6 +6,8 @@ const envSchema = z.object({
     DIRECT_URL: z.string().url(),
     PORT: z.coerce.number().int().positive().default(3001),
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+    JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+    JWT_EXPIRES_IN: z.string().default('15m'),
 });
 
 const parsed = envSchema.safeParse(process.env);
