@@ -2,8 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
 import { usersRouter } from './modules/users/users.routes.js';
+import { authRouter } from './modules/auth/auth.routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
-import { error } from 'console';
 
 const app = express();
 
@@ -17,6 +17,7 @@ app.get('/health', (_req, res) => {
 });
 
 // API routes
+app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
 
 // Error handler — must be LAST
