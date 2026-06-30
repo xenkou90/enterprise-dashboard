@@ -25,9 +25,7 @@ export const authController = {
 
     async me(req: Request, res: Response, next: NextFunction) {
         try {
-            // Note: this expects req.userId to be set by auth middleware
-            // Middleware will be added in next step — for now, this returns 401.
-            const userId = (req as Request & { userId?: string }).userId;
+            const userId = req.userId;
             if (!userId) {
                 return res.status(401).json({ message: 'Not authenticated' });
             }
