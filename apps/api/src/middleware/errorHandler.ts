@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 import { Prisma } from '@prisma/client';
 import { env } from '../config/env.js';
+import { InvalidCredentialsError } from '../modules/auth/auth.service.js';
 
 export function errorHandler(
     err: Error,
@@ -17,6 +18,10 @@ export function errorHandler(
             message: 'Validation failed',
             errors: err.flatten().fieldErrors,
         });
+    }
+
+    if (err instanceof InvalidCredentialsError) {
+        return res.status(401).json({ message: err.message });
     }
 
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
