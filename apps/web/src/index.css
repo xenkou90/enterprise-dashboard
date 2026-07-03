@@ -10,6 +10,8 @@
 
 /* ---------- Design tokens: LIGHT (default) ---------- */
 :root {
+  color-scheme: light;
+
   /* Page & surfaces */
   --background: hsl(210 20% 98%);
   --surface: hsl(0 0% 100%);
@@ -36,6 +38,8 @@
 
 /* ---------- Design tokens: DARK ---------- */
 .dark {
+  color-scheme: dark;
+
   --background: hsl(222 25% 8%);
   --surface: hsl(222 22% 11%);
   --surface-hover: hsl(222 20% 15%);
