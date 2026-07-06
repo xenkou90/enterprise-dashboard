@@ -1,0 +1,27 @@
+import { Routes, Route } from 'react-router';
+import { DashboardPage } from '../features/dashboard';
+import { AnalyticsPage } from '../features/analytics';
+import { UsersPage } from '../features/users';
+import { SettingsPage } from '../features/settings';
+import { LoginPage } from '../features/auth';
+
+export function AppRoutes() {
+    return (
+        <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route
+                path="*"
+                element={
+                    <div>
+                        <h1 className="text-2xl font-bold text-text-primary mb-2">404</h1>
+                        <p className="text-text-secondary">This page does not exist.</p>
+                    </div>
+                }
+            />
+        </Routes>
+    );
+}
