@@ -27,7 +27,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
         headers.Authorization = `Bearer ${token}`;
     }
     if (body !== undefined) {
-        headers['Content-Type'] = 'applications/json';
+        headers['Content-Type'] = 'application/json';
     }
 
     const response = await fetch(`${config.apiUrl}${path}`, {

@@ -4,7 +4,7 @@ import { DashboardPage } from '../features/dashboard';
 import { AnalyticsPage } from '../features/analytics';
 import { UsersPage } from '../features/users';
 import { SettingsPage } from '../features/settings';
-import { LoginPage } from '../features/auth';
+import { LoginPage, RegisterPage } from '../features/auth';
 
 export function AppRoutes() {
     return (
@@ -25,6 +25,7 @@ export function AppRoutes() {
                 />
             </Route>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
         </Routes>
     );
 }
