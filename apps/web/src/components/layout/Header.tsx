@@ -1,5 +1,6 @@
 import { Menu } from 'lucide-react';
 import { ThemeToggle } from '../../features/theme';
+import { UserMenu } from './UserMenu';
 import { useUIStore } from '../../stores/ui';
 
 export function Header() {
@@ -20,6 +21,7 @@ export function Header() {
 
             <div className="flex items-center gap-2">
                 <ThemeToggle />
+                <UserMenu />
             </div>
         </header>
     );

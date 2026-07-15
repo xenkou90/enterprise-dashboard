@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router';
 import { AppLayout } from '../components/layout';
+import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { DashboardPage } from '../features/dashboard';
 import { AnalyticsPage } from '../features/analytics';
 import { UsersPage } from '../features/users';
@@ -9,7 +10,13 @@ import { LoginPage, RegisterPage } from '../features/auth';
 export function AppRoutes() {
     return (
         <Routes>
-            <Route element={<AppLayout />}>
+            <Route
+                element={
+                    <ProtectedRoute>
+                        <AppLayout />
+                    </ProtectedRoute>
+                }
+            >
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/users" element={<UsersPage />} />
